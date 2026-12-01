@@ -31,6 +31,35 @@ detect_os() {
 }
 
 # Kept inline: the script library executes each installer independently.
+missing_rpm_package() {
+    grep -Eq 'No match for argument:|No package .* available\.|Unable to find a match:|No matching Packages to list'
+}
+
+report_missing_package() {
+    printf 'Package unavailable on %s %s: %s\n' "$OS" "$VERSION" "$*" >&2
+    printf 'Please install the software manually from source. This script does not build from source.\n' >&2
+}
+
+install_rpm_packages() {
+    local manager="$1" install_log status
+    shift
+    install_log=$(mktemp)
+    # Retain live output and the failing exit status, including when tee succeeds.
+    if (set -o pipefail; LC_ALL=C "$manager" install -y "$@" 2>&1 | tee "$install_log"); then
+        rm -f "$install_log"
+        return 0
+    else
+        status=$?
+    fi
+    if missing_rpm_package < "$install_log"; then
+        report_missing_package "$@"
+    else
+        printf 'Package installation failed. Check the package-manager output above for repository, network or dependency errors.\n' >&2
+    fi
+    rm -f "$install_log"
+    return "$status"
+}
+
 prepare_rpm() {
     PKG=$(command -v dnf || command -v yum || true)
     if [ -z "$PKG" ]; then
@@ -72,15 +101,33 @@ prepare_extra_repo() {
     esac
 }
 
+# Return 1 only for a missing package; repository/query errors return 2.
+rpm_package_available() {
+    local output
+    if output=$(LC_ALL=C "$PKG" -q list "$1" 2>&1); then
+        return 0
+    fi
+    if printf '%s\n' "$output" | missing_rpm_package; then
+        return 1
+    fi
+    printf '%s\n' "$output" >&2
+    printf 'Unable to query packages for %s %s. Check the repository or network and retry.\n' "$OS" "$VERSION" >&2
+    return 2
+}
+
+
 rpm_package() {
-    local candidate
+    local candidate status
     for candidate in "$@"; do
-        if "$PKG" -q list "$candidate" >/dev/null 2>&1; then
+        if rpm_package_available "$candidate"; then
             printf '%s\n' "$candidate"
             return 0
+        else
+            status=$?
+            [ "$status" -eq 1 ] || return "$status"
         fi
     done
-    echo "No package ($*) found for $OS $VERSION; check the distribution repositories." >&2
+    report_missing_package "$*"
     return 1
 }
 
@@ -98,7 +145,7 @@ install_clamav() {
             local daemon_package update_package
             daemon_package=$(rpm_package clamd clamav-server clamav)
             update_package=$(rpm_package clamav-update clamav-freshclam clamav)
-            "$PKG" install -y clamav "$daemon_package" "$update_package"
+            install_rpm_packages "$PKG" clamav "$daemon_package" "$update_package"
             ;;
         alpine)
             apk add --no-cache clamav clamav-libunrar clamav-daemon clamav-freshclam

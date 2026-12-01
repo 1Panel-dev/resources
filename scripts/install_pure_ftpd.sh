@@ -32,6 +32,35 @@ detect_os() {
 }
 
 # Kept inline: the script library executes each installer independently.
+missing_rpm_package() {
+    grep -Eq 'No match for argument:|No package .* available\.|Unable to find a match:|No matching Packages to list'
+}
+
+report_missing_package() {
+    printf 'Package unavailable on %s %s: %s\n' "$OS" "$VERSION" "$*" >&2
+    printf 'Please install the software manually from source. This script does not build from source.\n' >&2
+}
+
+install_rpm_packages() {
+    local manager="$1" install_log status
+    shift
+    install_log=$(mktemp)
+    # Retain live output and the failing exit status, including when tee succeeds.
+    if (set -o pipefail; LC_ALL=C "$manager" install -y "$@" 2>&1 | tee "$install_log"); then
+        rm -f "$install_log"
+        return 0
+    else
+        status=$?
+    fi
+    if missing_rpm_package < "$install_log"; then
+        report_missing_package "$@"
+    else
+        printf 'Package installation failed. Check the package-manager output above for repository, network or dependency errors.\n' >&2
+    fi
+    rm -f "$install_log"
+    return "$status"
+}
+
 prepare_rpm() {
     PKG=$(command -v dnf || command -v yum || true)
     if [ -z "$PKG" ]; then
@@ -84,7 +113,7 @@ install_pureftpd() {
         centos|rhel|fedora|rocky|almalinux|tencentos|opencloudos|ctyunos)
             prepare_rpm
             prepare_extra_repo
-            "$PKG" install -y pure-ftpd
+            install_rpm_packages "$PKG" pure-ftpd
             ;;
         alpine)
             apk add --no-cache pure-ftpd
