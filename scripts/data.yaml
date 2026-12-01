@@ -234,3 +234,29 @@ scripts:
         tr: "KVM Kur"
         zh-hant: "安裝 KVM"
         zh: "安装 KVM"
+    - key: install_parted
+      sort: 100
+      groups: system
+      interactive: false
+      name:
+        en: "Install parted"
+        es-es: "Instalar parted"
+        ja: "partedをインストール"
+        ko: "parted 설치"
+        ms: "Pasang parted"
+        pt-br: "Instalar parted"
+        ru: "Установить parted"
+        tr: "parted Kur"
+        zh-hant: "安裝 parted"
+        zh: "安装 parted"
+      description:
+        en: "Install the parted partitioning tools (parted and partprobe)"
+        es-es: "Instalar las herramientas de particionado parted (parted y partprobe)"
+        ja: "partedパーティション操作ツール（partedとpartprobe）をインストール"
+        ko: "parted 파티션 도구(parted 및 partprobe) 설치"
+        ms: "Pasang alat pembahagian cakera parted (parted dan partprobe)"
+        pt-br: "Instalar as ferramentas de particionamento parted (parted e partprobe)"
+        ru: "Установить инструменты работы с разделами parted (parted и partprobe)"
+        tr: "parted bölümleme araçlarını (parted ve partprobe) kur"
+        zh-hant: "安裝 parted 分割工具（parted 和 partprobe）"
+        zh: "安装 parted 分区工具（parted 和 partprobe）"
