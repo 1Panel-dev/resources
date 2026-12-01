@@ -43,11 +43,23 @@ install_packages() {
 
             apt-get update
 
+            local qemu_package=qemu-kvm
+            local virt_suffix=""
+            if [[ "$OS" == ubuntu && "$VERSION" == 26.04 ]]; then
+                if [[ $(dpkg-query -W -f='${db:Status-Status}' ubuntu-virt-hwe 2>/dev/null) == installed ]]; then
+                    virt_suffix="-hwe"
+                fi
+                case "$(dpkg --print-architecture)" in
+                    amd64) qemu_package="qemu-system-x86${virt_suffix}" ;;
+                    arm64) qemu_package="qemu-system-arm${virt_suffix}" ;;
+                esac
+            fi
+
             apt-get install -y \
-                qemu-kvm \
-                qemu-utils \
-                libvirt-daemon-system \
-                libvirt-clients \
+                "$qemu_package" \
+                "qemu-utils${virt_suffix}" \
+                "libvirt-daemon-system${virt_suffix}" \
+                "libvirt-clients${virt_suffix}" \
                 virtinst
             ;;
 
@@ -99,7 +111,7 @@ print_summary() {
     echo -e "${GREEN}KVM environment installation completed successfully.${NC}"
     echo
     echo -e "${YELLOW}Installed Components:${NC}"
-    echo "  ✓ qemu-kvm"
+    echo "  ✓ QEMU/KVM"
     echo "  ✓ libvirt"
     echo "  ✓ qemu-img"
     echo "  ✓ virt-install"
