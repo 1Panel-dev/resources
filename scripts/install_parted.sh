@@ -19,6 +19,31 @@ tools_available() {
     command -v parted >/dev/null 2>&1 && command -v partprobe >/dev/null 2>&1
 }
 
+install_rpm_parted() {
+    local manager="$1" install_log status
+    log "Installing parted with $manager..."
+    install_log=$(mktemp)
+    if (set -o pipefail; LC_ALL=C "$manager" install -y parted 2>&1 | tee "$install_log"); then
+        rm -f "$install_log"
+        return 0
+    else
+        status=$?
+    fi
+
+    if grep -Eq 'No match for argument:|No package .* available\.|Unable to find a match:|No matching Packages to list' "$install_log"; then
+        local PRETTY_NAME=Linux
+        if [ -r /etc/os-release ]; then
+            . /etc/os-release
+        fi
+        log "Package unavailable on ${PRETTY_NAME:-Linux}: parted" >&2
+        log 'Please install parted manually from source. This script does not build from source.' >&2
+    else
+        log 'Package installation failed. Check the package-manager output above for repository, network or dependency errors.' >&2
+    fi
+    rm -f "$install_log"
+    return "$status"
+}
+
 main() {
     [ "$(uname -s)" = Linux ] || fail 'This script supports Linux only.'
 
@@ -35,11 +60,9 @@ main() {
         apt-get update || fail 'Failed to refresh package indexes.'
         apt-get install -y parted || fail 'Failed to install parted with apt-get.'
     elif command -v dnf >/dev/null 2>&1; then
-        log 'Installing parted with dnf...'
-        dnf install -y parted || fail 'Failed to install parted with dnf.'
+        install_rpm_parted dnf
     elif command -v yum >/dev/null 2>&1; then
-        log 'Installing parted with yum...'
-        yum install -y parted || fail 'Failed to install parted with yum.'
+        install_rpm_parted yum
     elif command -v zypper >/dev/null 2>&1; then
         log 'Installing parted with zypper...'
         zypper --non-interactive install parted || fail 'Failed to install parted with zypper.'
