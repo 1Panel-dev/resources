@@ -46,8 +46,19 @@ install_packages() {
             local qemu_package=qemu-kvm
             local virt_suffix=""
             if [[ "$OS" == ubuntu && "$VERSION" == 26.04 ]]; then
-                if [[ $(dpkg-query -W -f='${db:Status-Status}' ubuntu-virt-hwe 2>/dev/null) == installed ]]; then
-                    virt_suffix="-hwe"
+                local hwe_status
+                if hwe_status=$(dpkg-query -W -f='${db:Status-Status}' ubuntu-virt-hwe 2>/dev/null); then
+                    case "$hwe_status" in
+                        installed) virt_suffix="-hwe" ;;
+                        not-installed|config-files) ;;
+                        *)
+                            echo "ubuntu-virt-hwe is in state '$hwe_status'. Finish the pending package operation before retrying." >&2
+                            return 1
+                            ;;
+                    esac
+                elif [[ $? -ne 1 ]]; then
+                    echo "Failed to query the package status of ubuntu-virt-hwe." >&2
+                    return 1
                 fi
                 case "$(dpkg --print-architecture)" in
                     amd64) qemu_package="qemu-system-x86${virt_suffix}" ;;
