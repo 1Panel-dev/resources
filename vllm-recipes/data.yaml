@@ -1,7 +1,7 @@
 recipes:
   - key: run-qwen3.6-35b-a3b-nvfp4-on-1-gb10
     sort: 10
-    name: "Qwen3.6-35B-A3B-NVFP4"
+    name: "Qwen3.6-35B-A3B-NVFP4 (1 × GB10)"
     imageType: nvidia
     model: "Qwen/Qwen3.6-35B-A3B-NVFP4"
     description:
@@ -33,7 +33,7 @@ recipes:
       zh: "在单台 GB10 上运行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主干参数，每个 token 激活 3B 参数）"
   - key: run-qwen3.8-flash-next-nvfp4-on-2-rtx-pro-5000-72g
     sort: 20
-    name: "Qwen3.8-Flash-Next-NVFP4"
+    name: "Qwen3.8-Flash-Next-NVFP4 (2 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "nvidia/Qwen3.8-Flash-Next-NVFP4"
     description:
@@ -49,7 +49,7 @@ recipes:
       zh: "在两张 RTX PRO 5000 72G 上运行 Qwen3.8-Flash-Next-NVFP4 MoE 模型（125B 总参数、6B 激活参数）"
   - key: run-deepseek-v4.1-flash-1017-512k-on-8-rtx-pro-5000-72g
     sort: 30
-    name: "DeepSeek-V4.1-Flash-1017 (8 GPUs, 512K)"
+    name: "DeepSeek-V4.1-Flash-1017 (512K context, 8 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"
     description:
@@ -65,7 +65,7 @@ recipes:
       zh: "在八张 RTX PRO 5000 72G 上以官方 FP4+FP8 混合精度运行 DeepSeek-V4.1-Flash-1017，512K 上下文，Engram 不卸载至 CPU，不开启投机解码"
   - key: run-deepseek-v4.1-flash-1017-1m-dspark-on-8-rtx-pro-5000-72g
     sort: 40
-    name: "DeepSeek-V4.1-Flash-1017 (8 GPUs, 1M DSpark)"
+    name: "DeepSeek-V4.1-Flash-1017 (1M context, DSpark, 8 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"
     description:
@@ -81,7 +81,7 @@ recipes:
       zh: "在八张 RTX PRO 5000 72G 上以官方 FP4+FP8 混合精度运行 DeepSeek-V4.1-Flash-1017，1M 上下文，启用 Engram CPU 卸载及 DSpark 投机解码"
   - key: run-qwen3.8-27b-fp8-on-1-rtx-pro-5000-72g
     sort: 50
-    name: "Qwen3.8-27B-FP8 (GPU0)"
+    name: "Qwen3.8-27B-FP8 (1 × RTX PRO 5000 72G, GPU 0)"
     imageType: nvidia
     model: "Qwen/Qwen3.8-27B-FP8"
     description:
@@ -97,7 +97,7 @@ recipes:
       zh: "在双 RTX PRO 5000 72G 主机的 GPU 0 上运行 Qwen3.8-27B-FP8 稠密模型（27B 参数）"
   - key: run-qwen3.6-35b-a3b-fp8-on-1-rtx-pro-5000-72g
     sort: 60
-    name: "Qwen3.6-35B-A3B-FP8 (GPU1)"
+    name: "Qwen3.6-35B-A3B-FP8 (1 × RTX PRO 5000 72G, GPU 1)"
     imageType: nvidia
     model: "Qwen/Qwen3.6-35B-A3B-FP8"
     description:
@@ -113,7 +113,7 @@ recipes:
       zh: "在双 RTX PRO 5000 72G 主机的 GPU 1 上运行 Qwen3.6-35B-A3B-FP8 MoE 模型（35B 总参数、3B 激活参数）"
   - key: run-glm-5.3-flash-on-4-rtx-pro-5000-72g
     sort: 70
-    name: "GLM-5.3-Flash (4 GPUs)"
+    name: "GLM-5.3-Flash (4 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "zai-org/GLM-5.3-Flash"
     description:
@@ -129,7 +129,7 @@ recipes:
       zh: "在四张 RTX PRO 5000 72G 上运行 GLM-5.3-Flash，启用专家并行、FP8 KV 缓存及低推理强度"
   - key: run-deepseek-v4-flash-vision-exp-on-4-rtx-pro-5000-72g
     sort: 80
-    name: "DeepSeek-V4-Flash-Vision-Exp (4 GPUs)"
+    name: "DeepSeek-V4-Flash-Vision-Exp (4 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
     description:
@@ -145,7 +145,7 @@ recipes:
       zh: "在四张 RTX PRO 5000 72G 上运行 DeepSeek-V4-Flash-Vision-Exp，启用专家并行、256K 上下文、FP8 KV 缓存及 FULL_AND_PIECEWISE CUDA 图"
   - key: run-qwen3.8-flash-next-nvfp4-on-4-rtx-pro-5000-72g
     sort: 90
-    name: "Qwen3.8-Flash-Next-NVFP4 (4 GPUs)"
+    name: "Qwen3.8-Flash-Next-NVFP4 (4 × RTX PRO 5000 72G)"
     imageType: nvidia
     model: "nvidia/Qwen3.8-Flash-Next-NVFP4"
     description:
@@ -161,7 +161,7 @@ recipes:
       zh: "在四张 RTX PRO 5000 72G 上运行 Qwen3.8-Flash-Next-NVFP4 MoE 模型（125B 总参数、6B 激活参数），启用专家并行及 FP8 KV 缓存"
   - key: run-qwen3.8-flash-next-w8a8-on-4-ascend-910b-64g
     sort: 100
-    name: "Qwen3.8-Flash-Next-W8A8 (4 NPUs)"
+    name: "Qwen3.8-Flash-Next-W8A8 (4 × Ascend 910B 64G)"
     imageType: ascend
     model: "Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp"
     description:
@@ -177,7 +177,7 @@ recipes:
       zh: "在四张昇腾 910B（每张 64 GiB）上运行 Qwen3.8-Flash-Next-W8A8，支持 256K token 的上下文长度，并将 Engram 卸载至 CPU"
   - key: run-qwen3.8-flash-next-w4a8-on-4-ascend-910b-64g
     sort: 110
-    name: "Qwen3.8-Flash-Next-W4A8 (4 NPUs)"
+    name: "Qwen3.8-Flash-Next-W4A8 (4 × Ascend 910B 64G)"
     imageType: ascend
     model: "Eco-Tech/Qwen3.8-Flash-Next-w4a8"
     description:
@@ -193,7 +193,7 @@ recipes:
       zh: "在四张昇腾 910B（每张 64 GiB）上运行 Qwen3.8-Flash-Next-W4A8，支持 256K token 的上下文长度，并将 Engram 卸载至 CPU"
   - key: run-deepseek-v4.1-flash-1017-w4a8-32k-on-8-ascend-910b-64g
     sort: 120
-    name: "DeepSeek-V4.1-Flash-1017-W4A8 (8 NPUs, 32K)"
+    name: "DeepSeek-V4.1-Flash-1017-W4A8 (32K context, 8 × Ascend 910B 64G)"
     imageType: ascend
     model: "Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8"
     description:
@@ -209,7 +209,7 @@ recipes:
       zh: "在八张昇腾 910B（每张 64 GiB）上运行 DeepSeek-V4.1-Flash-1017-W4A8，支持 32K token 的上下文长度，并将 Engram 卸载至 CPU"
   - key: run-deepseek-v4.1-flash-1017-w4a8-512k-on-8-ascend-910b-64g
     sort: 130
-    name: "DeepSeek-V4.1-Flash-1017-W4A8 (8 NPUs, 512K)"
+    name: "DeepSeek-V4.1-Flash-1017-W4A8 (512K context, 8 × Ascend 910B 64G)"
     imageType: ascend
     model: "Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8"
     description:
