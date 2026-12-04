@@ -15,6 +15,22 @@ recipes:
       tr: "35B toplam ve 3B aktif parametreli MoE modeli Qwen3.6-35B-A3B-NVFP4'yi tek bir GB10 üzerinde çalıştır"
       zh-hant: "在單張 GB10 上執行 Qwen3.6-35B-A3B-NVFP4 MoE 模型（35B 總參數、3B 啟動參數）"
       zh: "在单张 GB10 上运行 Qwen3.6-35B-A3B-NVFP4 MoE 模型（35B 总参数、3B 激活参数）"
+  - key: run-qwen4-35b-a3b-on-1-gb10
+    sort: 15
+    name: "Qwen4-35B-A3B (1 × GB10)"
+    imageType: nvidia
+    model: "Qwen/Qwen4-35B-A3B"
+    description:
+      en: "BF16 on one 128 GB GB10 with vllm/vllm-openai:qwen4. N-gram embeddings are read on demand from local safetensors files."
+      es-es: "BF16 en un GB10 de 128 GB con vllm/vllm-openai:qwen4. Los embeddings de n-gramas se leen bajo demanda desde archivos safetensors locales."
+      ja: "128 GB の GB10 1 台で vllm/vllm-openai:qwen4 を使用する BF16 構成。N-gram 埋め込みはローカルの safetensors ファイルから必要に応じて読み込みます。"
+      ko: "128 GB GB10 한 대에서 vllm/vllm-openai:qwen4로 BF16 모델을 실행하는 구성입니다. N-gram 임베딩은 필요할 때 로컬 safetensors 파일에서 읽습니다."
+      ms: "Konfigurasi BF16 untuk satu GB10 128 GB dengan vllm/vllm-openai:qwen4. Embedding n-gram dibaca daripada fail safetensors setempat apabila diperlukan."
+      pt-br: "BF16 em um GB10 de 128 GB com vllm/vllm-openai:qwen4. Os embeddings de n-gramas são lidos sob demanda de arquivos safetensors locais."
+      ru: "Конфигурация BF16 для одного GB10 со 128 ГБ памяти и образом vllm/vllm-openai:qwen4. Эмбеддинги n-грамм читаются по мере необходимости из локальных файлов safetensors."
+      tr: "128 GB belleğe sahip tek bir GB10 için vllm/vllm-openai:qwen4 ile BF16 yapılandırması. N-gram gömmeleri gerektiğinde yerel safetensors dosyalarından okunur."
+      zh-hant: "單台 128 GB GB10 的 BF16 配置，使用 vllm/vllm-openai:qwen4 鏡像，按需從本機 safetensors 檔案讀取 N-gram 嵌入表。"
+      zh: "单台 128 GB GB10 的 BF16 配置，使用 vllm/vllm-openai:qwen4 镜像，按需从本地 safetensors 文件读取 N-gram 嵌入表。"
   - key: run-qwen3.8-flash-next-nvfp4-on-2-rtx-pro-5000-72g
     sort: 20
     name: "Qwen3.8-Flash-Next-NVFP4"
