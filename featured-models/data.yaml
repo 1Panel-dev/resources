@@ -218,6 +218,52 @@ models:
       zh-hant: "Blackwell 專用 NVFP4 混合精度量化"
       zh: "Blackwell 专用 NVFP4 混合精度量化"
 
+  - key: eco-tech-qwen3-8-flash-next-w8a8-mtp
+    sort: 91
+    category: "Qwen"
+    name: "Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp"
+    weightProvider: "Eco-Tech"
+    sources: ["modelscope"]
+    modelType: "MoE"
+    moeBackboneParameters: "125B"
+    activeParameters: "6B"
+    engramParameters: "51B"
+    approximateWeightSizeGB: 245
+    description:
+      en: "W8A8 quantized version listed in the official vLLM-Ascend documentation"
+      es-es: "Versión cuantizada W8A8 incluida en la documentación oficial de vLLM-Ascend"
+      ja: "vLLM-Ascend 公式ドキュメント掲載の W8A8 量子化版"
+      ko: "vLLM-Ascend 공식 문서에 수록된 W8A8 양자화 버전"
+      ms: "Versi terkuantum W8A8 yang disenaraikan dalam dokumentasi rasmi vLLM-Ascend"
+      pt-br: "Versão quantizada W8A8 listada na documentação oficial do vLLM-Ascend"
+      ru: "Квантованная версия W8A8 из официальной документации vLLM-Ascend"
+      tr: "Resmî vLLM-Ascend belgelerinde listelenen W8A8 nicemlenmiş sürümü"
+      zh-hant: "vLLM-Ascend 官方文件所列的 W8A8 量化版"
+      zh: "vLLM-Ascend 官方文档所列的 W8A8 量化版"
+
+  - key: eco-tech-qwen3-8-flash-next-w4a8
+    sort: 92
+    category: "Qwen"
+    name: "Eco-Tech/Qwen3.8-Flash-Next-w4a8"
+    weightProvider: "Eco-Tech"
+    sources: ["modelscope"]
+    modelType: "MoE"
+    moeBackboneParameters: "125B"
+    activeParameters: "6B"
+    engramParameters: "51B"
+    approximateWeightSizeGB: 194
+    description:
+      en: "W4A8 quantized version listed in the official vLLM-Ascend documentation"
+      es-es: "Versión cuantizada W4A8 incluida en la documentación oficial de vLLM-Ascend"
+      ja: "vLLM-Ascend 公式ドキュメント掲載の W4A8 量子化版"
+      ko: "vLLM-Ascend 공식 문서에 수록된 W4A8 양자화 버전"
+      ms: "Versi terkuantum W4A8 yang disenaraikan dalam dokumentasi rasmi vLLM-Ascend"
+      pt-br: "Versão quantizada W4A8 listada na documentação oficial do vLLM-Ascend"
+      ru: "Квантованная версия W4A8 из официальной документации vLLM-Ascend"
+      tr: "Resmî vLLM-Ascend belgelerinde listelenen W4A8 nicemlenmiş sürümü"
+      zh-hant: "vLLM-Ascend 官方文件所列的 W4A8 量化版"
+      zh: "vLLM-Ascend 官方文档所列的 W4A8 量化版"
+
   - key: qwen-qwen3guard-stream-4b
     sort: 95
     category: "Qwen"
@@ -334,6 +380,29 @@ models:
       tr: "Blackwell’e özel NVFP4 karma hassasiyetli kuantizasyon"
       zh-hant: "Blackwell 專用 NVFP4 混合精度量化"
       zh: "Blackwell 专用 NVFP4 混合精度量化"
+
+  - key: eco-tech-deepseek-v4-1-flash-1017-w4a8
+    sort: 135
+    category: "DeepSeek"
+    name: "Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8"
+    weightProvider: "Eco-Tech"
+    sources: ["modelscope"]
+    modelType: "MoE"
+    moeBackboneParameters: "552B"
+    activeParameters: "8B/16B"
+    engramParameters: "196B"
+    approximateWeightSizeGB: 529
+    description:
+      en: "W4A8 quantized version listed in the official vLLM-Ascend documentation"
+      es-es: "Versión cuantizada W4A8 incluida en la documentación oficial de vLLM-Ascend"
+      ja: "vLLM-Ascend 公式ドキュメント掲載の W4A8 量子化版"
+      ko: "vLLM-Ascend 공식 문서에 수록된 W4A8 양자화 버전"
+      ms: "Versi terkuantum W4A8 yang disenaraikan dalam dokumentasi rasmi vLLM-Ascend"
+      pt-br: "Versão quantizada W4A8 listada na documentação oficial do vLLM-Ascend"
+      ru: "Квантованная версия W4A8 из официальной документации vLLM-Ascend"
+      tr: "Resmî vLLM-Ascend belgelerinde listelenen W4A8 nicemlenmiş sürümü"
+      zh-hant: "vLLM-Ascend 官方文件所列的 W4A8 量化版"
+      zh: "vLLM-Ascend 官方文档所列的 W4A8 量化版"
 
   - key: zai-org-glm-5-3-flash
     sort: 140

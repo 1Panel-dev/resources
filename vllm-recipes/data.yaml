@@ -143,3 +143,67 @@ recipes:
       tr: "125B toplam ve 6B aktif parametreli MoE modeli Qwen3.8-Flash-Next-NVFP4'yi dört adet RTX PRO 5000 72G üzerinde uzman paralelliği ve FP8 KV önbelleği ile çalıştır"
       zh-hant: "在四張 RTX PRO 5000 72G 上執行 Qwen3.8-Flash-Next-NVFP4 MoE 模型（125B 總參數、6B 啟動參數），啟用專家並行及 FP8 KV 快取"
       zh: "在四张 RTX PRO 5000 72G 上运行 Qwen3.8-Flash-Next-NVFP4 MoE 模型（125B 总参数、6B 激活参数），启用专家并行及 FP8 KV 缓存"
+  - key: run-qwen3.8-flash-next-w8a8-on-4-ascend-910b-64g
+    sort: 100
+    name: "Qwen3.8-Flash-Next-W8A8 (4 NPUs)"
+    imageType: ascend
+    model: "Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp"
+    description:
+      en: "Run Qwen3.8-Flash-Next-W8A8 on 4 Ascend 910B NPUs with 64 GiB each, a 256K-token context window and Engram CPU offload"
+      es-es: "Ejecuta Qwen3.8-Flash-Next-W8A8 en 4 NPU Ascend 910B de 64 GiB cada una, con una ventana de contexto de 256K tokens y Engram en la memoria de la CPU"
+      ja: "各 64 GiB の Ascend 910B を 4 基使用して Qwen3.8-Flash-Next-W8A8 を実行。コンテキスト長は 256K トークンで、Engram を CPU にオフロード"
+      ko: "각각 64 GiB인 Ascend 910B NPU 4개에서 Qwen3.8-Flash-Next-W8A8 모델을 실행하며, 256K 토큰 컨텍스트와 Engram CPU 오프로딩을 사용"
+      ms: "Jalankan Qwen3.8-Flash-Next-W8A8 pada 4 NPU Ascend 910B dengan memori 64 GiB setiap satu, tetingkap konteks 256K token dan Engram dalam memori CPU"
+      pt-br: "Execute Qwen3.8-Flash-Next-W8A8 em 4 NPUs Ascend 910B de 64 GiB cada, com uma janela de contexto de 256K tokens e Engram na memória da CPU"
+      ru: "Запуск Qwen3.8-Flash-Next-W8A8 на 4 ускорителях Ascend 910B с памятью 64 ГиБ каждый, контекстным окном на 256K токенов и выгрузкой Engram в память CPU"
+      tr: "Qwen3.8-Flash-Next-W8A8 modelini her biri 64 GiB belleğe sahip 4 Ascend 910B NPU üzerinde 256K token bağlam penceresiyle çalıştır ve Engram verilerini CPU belleğine aktar"
+      zh-hant: "在四張昇騰 910B（每張 64 GiB）上執行 Qwen3.8-Flash-Next-W8A8，支援 256K token 的上下文長度，並將 Engram 卸載至 CPU"
+      zh: "在四张昇腾 910B（每张 64 GiB）上运行 Qwen3.8-Flash-Next-W8A8，支持 256K token 的上下文长度，并将 Engram 卸载至 CPU"
+  - key: run-qwen3.8-flash-next-w4a8-on-4-ascend-910b-64g
+    sort: 110
+    name: "Qwen3.8-Flash-Next-W4A8 (4 NPUs)"
+    imageType: ascend
+    model: "Eco-Tech/Qwen3.8-Flash-Next-w4a8"
+    description:
+      en: "Run Qwen3.8-Flash-Next-W4A8 on 4 Ascend 910B NPUs with 64 GiB each, a 256K-token context window and Engram CPU offload"
+      es-es: "Ejecuta Qwen3.8-Flash-Next-W4A8 en 4 NPU Ascend 910B de 64 GiB cada una, con una ventana de contexto de 256K tokens y Engram en la memoria de la CPU"
+      ja: "各 64 GiB の Ascend 910B を 4 基使用して Qwen3.8-Flash-Next-W4A8 を実行。コンテキスト長は 256K トークンで、Engram を CPU にオフロード"
+      ko: "각각 64 GiB인 Ascend 910B NPU 4개에서 Qwen3.8-Flash-Next-W4A8 모델을 실행하며, 256K 토큰 컨텍스트와 Engram CPU 오프로딩을 사용"
+      ms: "Jalankan Qwen3.8-Flash-Next-W4A8 pada 4 NPU Ascend 910B dengan memori 64 GiB setiap satu, tetingkap konteks 256K token dan Engram dalam memori CPU"
+      pt-br: "Execute Qwen3.8-Flash-Next-W4A8 em 4 NPUs Ascend 910B de 64 GiB cada, com uma janela de contexto de 256K tokens e Engram na memória da CPU"
+      ru: "Запуск Qwen3.8-Flash-Next-W4A8 на 4 ускорителях Ascend 910B с памятью 64 ГиБ каждый, контекстным окном на 256K токенов и выгрузкой Engram в память CPU"
+      tr: "Qwen3.8-Flash-Next-W4A8 modelini her biri 64 GiB belleğe sahip 4 Ascend 910B NPU üzerinde 256K token bağlam penceresiyle çalıştır ve Engram verilerini CPU belleğine aktar"
+      zh-hant: "在四張昇騰 910B（每張 64 GiB）上執行 Qwen3.8-Flash-Next-W4A8，支援 256K token 的上下文長度，並將 Engram 卸載至 CPU"
+      zh: "在四张昇腾 910B（每张 64 GiB）上运行 Qwen3.8-Flash-Next-W4A8，支持 256K token 的上下文长度，并将 Engram 卸载至 CPU"
+  - key: run-deepseek-v4.1-flash-1017-w4a8-32k-on-8-ascend-910b-64g
+    sort: 120
+    name: "DeepSeek-V4.1-Flash-1017-W4A8 (8 NPUs, 32K)"
+    imageType: ascend
+    model: "Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8"
+    description:
+      en: "Run DeepSeek-V4.1-Flash-1017-W4A8 on 8 Ascend 910B NPUs with 64 GiB each, a 32K-token context window and Engram CPU offload"
+      es-es: "Ejecuta DeepSeek-V4.1-Flash-1017-W4A8 en 8 NPU Ascend 910B de 64 GiB cada una, con una ventana de contexto de 32K tokens y Engram en la memoria de la CPU"
+      ja: "各 64 GiB の Ascend 910B を 8 基使用して DeepSeek-V4.1-Flash-1017-W4A8 を実行。コンテキスト長は 32K トークンで、Engram を CPU にオフロード"
+      ko: "각각 64 GiB인 Ascend 910B NPU 8개에서 DeepSeek-V4.1-Flash-1017-W4A8 모델을 실행하며, 32K 토큰 컨텍스트와 Engram CPU 오프로딩을 사용"
+      ms: "Jalankan DeepSeek-V4.1-Flash-1017-W4A8 pada 8 NPU Ascend 910B dengan memori 64 GiB setiap satu, tetingkap konteks 32K token dan Engram dalam memori CPU"
+      pt-br: "Execute DeepSeek-V4.1-Flash-1017-W4A8 em 8 NPUs Ascend 910B de 64 GiB cada, com uma janela de contexto de 32K tokens e Engram na memória da CPU"
+      ru: "Запуск DeepSeek-V4.1-Flash-1017-W4A8 на 8 ускорителях Ascend 910B с памятью 64 ГиБ каждый, контекстным окном на 32K токенов и выгрузкой Engram в память CPU"
+      tr: "DeepSeek-V4.1-Flash-1017-W4A8 modelini her biri 64 GiB belleğe sahip 8 Ascend 910B NPU üzerinde 32K token bağlam penceresiyle çalıştır ve Engram verilerini CPU belleğine aktar"
+      zh-hant: "在八張昇騰 910B（每張 64 GiB）上執行 DeepSeek-V4.1-Flash-1017-W4A8，支援 32K token 的上下文長度，並將 Engram 卸載至 CPU"
+      zh: "在八张昇腾 910B（每张 64 GiB）上运行 DeepSeek-V4.1-Flash-1017-W4A8，支持 32K token 的上下文长度，并将 Engram 卸载至 CPU"
+  - key: run-deepseek-v4.1-flash-1017-w4a8-512k-on-8-ascend-910b-64g
+    sort: 130
+    name: "DeepSeek-V4.1-Flash-1017-W4A8 (8 NPUs, 512K)"
+    imageType: ascend
+    model: "Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8"
+    description:
+      en: "Run DeepSeek-V4.1-Flash-1017-W4A8 on 8 Ascend 910B NPUs with 64 GiB each, a 512K-token context window and Engram CPU offload"
+      es-es: "Ejecuta DeepSeek-V4.1-Flash-1017-W4A8 en 8 NPU Ascend 910B de 64 GiB cada una, con una ventana de contexto de 512K tokens y Engram en la memoria de la CPU"
+      ja: "各 64 GiB の Ascend 910B を 8 基使用して DeepSeek-V4.1-Flash-1017-W4A8 を実行。コンテキスト長は 512K トークンで、Engram を CPU にオフロード"
+      ko: "각각 64 GiB인 Ascend 910B NPU 8개에서 DeepSeek-V4.1-Flash-1017-W4A8 모델을 실행하며, 512K 토큰 컨텍스트와 Engram CPU 오프로딩을 사용"
+      ms: "Jalankan DeepSeek-V4.1-Flash-1017-W4A8 pada 8 NPU Ascend 910B dengan memori 64 GiB setiap satu, tetingkap konteks 512K token dan Engram dalam memori CPU"
+      pt-br: "Execute DeepSeek-V4.1-Flash-1017-W4A8 em 8 NPUs Ascend 910B de 64 GiB cada, com uma janela de contexto de 512K tokens e Engram na memória da CPU"
+      ru: "Запуск DeepSeek-V4.1-Flash-1017-W4A8 на 8 ускорителях Ascend 910B с памятью 64 ГиБ каждый, контекстным окном на 512K токенов и выгрузкой Engram в память CPU"
+      tr: "DeepSeek-V4.1-Flash-1017-W4A8 modelini her biri 64 GiB belleğe sahip 8 Ascend 910B NPU üzerinde 512K token bağlam penceresiyle çalıştır ve Engram verilerini CPU belleğine aktar"
+      zh-hant: "在八張昇騰 910B（每張 64 GiB）上執行 DeepSeek-V4.1-Flash-1017-W4A8，支援 512K token 的上下文長度，並將 Engram 卸載至 CPU"
+      zh: "在八张昇腾 910B（每张 64 GiB）上运行 DeepSeek-V4.1-Flash-1017-W4A8，支持 512K token 的上下文长度，并将 Engram 卸载至 CPU"
