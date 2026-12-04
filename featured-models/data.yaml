@@ -264,31 +264,8 @@ models:
       zh-hant: "vLLM-Ascend 官方文件所列的 W4A8 量化版"
       zh: "vLLM-Ascend 官方文档所列的 W4A8 量化版"
 
-  - key: qwen-qwen4-35b-a3b-fp8
-    sort: 93
-    category: "Qwen"
-    name: "Qwen/Qwen4-35B-A3B-FP8"
-    weightProvider: "Qwen"
-    sources: ["modelscope", "huggingface"]
-    modelType: "MoE"
-    moeBackboneParameters: "35B"
-    activeParameters: "3B"
-    engramParameters: "20B"
-    approximateWeightSizeGB: 60
-    description:
-      en: "Official FP8 quantized version"
-      es-es: "Versión oficial cuantizada en FP8"
-      ja: "公式 FP8 量子化版"
-      ko: "공식 FP8 양자화 버전"
-      ms: "Versi pengkuantuman FP8 rasmi"
-      pt-br: "Versão oficial quantizada em FP8"
-      ru: "Официальная квантованная версия FP8"
-      tr: "Resmî FP8 kuantize sürümü"
-      zh-hant: "官方 FP8 量化版"
-      zh: "官方 FP8 量化版"
-
   - key: qwen-qwen4-35b-a3b
-    sort: 94
+    sort: 93
     category: "Qwen"
     name: "Qwen/Qwen4-35B-A3B"
     weightProvider: "Qwen"
@@ -309,6 +286,29 @@ models:
       tr: "Resmî BF16 hassasiyeti"
       zh-hant: "官方 BF16 精度"
       zh: "官方 BF16 精度"
+
+  - key: qwen-qwen4-35b-a3b-fp8
+    sort: 94
+    category: "Qwen"
+    name: "Qwen/Qwen4-35B-A3B-FP8"
+    weightProvider: "Qwen"
+    sources: ["modelscope", "huggingface"]
+    modelType: "MoE"
+    moeBackboneParameters: "35B"
+    activeParameters: "3B"
+    engramParameters: "20B"
+    approximateWeightSizeGB: 60
+    description:
+      en: "Official FP8 quantized version"
+      es-es: "Versión oficial cuantizada en FP8"
+      ja: "公式 FP8 量子化版"
+      ko: "공식 FP8 양자화 버전"
+      ms: "Versi pengkuantuman FP8 rasmi"
+      pt-br: "Versão oficial quantizada em FP8"
+      ru: "Официальная квантованная версия FP8"
+      tr: "Resmî FP8 kuantize sürümü"
+      zh-hant: "官方 FP8 量化版"
+      zh: "官方 FP8 量化版"
 
   - key: qwen-qwen3guard-stream-4b
     sort: 95
