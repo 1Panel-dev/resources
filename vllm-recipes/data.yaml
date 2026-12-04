@@ -15,6 +15,22 @@ recipes:
       tr: "35B toplam ve 3B aktif parametreli MoE modeli Qwen3.6-35B-A3B-NVFP4'yi tek bir GB10 üzerinde çalıştır"
       zh-hant: "在單張 GB10 上執行 Qwen3.6-35B-A3B-NVFP4 MoE 模型（35B 總參數、3B 啟動參數）"
       zh: "在单张 GB10 上运行 Qwen3.6-35B-A3B-NVFP4 MoE 模型（35B 总参数、3B 激活参数）"
+  - key: run-qwen4-35b-a3b-fp8-on-1-gb10
+    sort: 14
+    name: "Qwen4-35B-A3B-FP8 (1 × GB10)"
+    imageType: nvidia
+    model: "Qwen/Qwen4-35B-A3B-FP8"
+    description:
+      en: "Run the Qwen4-35B-A3B-FP8 MoE model on a single GB10 (35B backbone parameters, 3B active per token)"
+      es-es: "Ejecuta el modelo MoE Qwen4-35B-A3B-FP8 en un solo GB10 (35 mil millones de parámetros en la red principal, 3 mil millones activos por token)"
+      ja: "単一の GB10 で Qwen4-35B-A3B-FP8 MoE モデルを実行（バックボーンは350億パラメータ、トークンごとに30億がアクティブ）"
+      ko: "단일 GB10에서 Qwen4-35B-A3B-FP8 MoE 모델 실행(백본 파라미터 350억 개, 토큰당 30억 개 활성화)"
+      ms: "Jalankan model MoE Qwen4-35B-A3B-FP8 pada satu GB10 (35 bilion parameter dalam rangkaian utama, 3 bilion aktif bagi setiap token)"
+      pt-br: "Execute o modelo MoE Qwen4-35B-A3B-FP8 em um único GB10 (35 bilhões de parâmetros na rede principal, 3 bilhões ativos por token)"
+      ru: "Запуск MoE-модели Qwen4-35B-A3B-FP8 на одном GB10 (35 млрд параметров в основной сети, 3 млрд активны для каждого токена)"
+      tr: "Qwen4-35B-A3B-FP8 MoE modelini tek bir GB10 üzerinde çalıştırır (ana ağda 35 milyar parametre, token başına 3 milyar etkin parametre)"
+      zh-hant: "在單台 GB10 上執行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主幹參數，每個 token 啟用 3B 參數）"
+      zh: "在单台 GB10 上运行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主干参数，每个 token 激活 3B 参数）"
   - key: run-qwen3.8-flash-next-nvfp4-on-2-rtx-pro-5000-72g
     sort: 20
     name: "Qwen3.8-Flash-Next-NVFP4"
