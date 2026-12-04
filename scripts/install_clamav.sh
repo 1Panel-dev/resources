@@ -137,7 +137,9 @@ install_clamav() {
     case "$OS" in
         ubuntu|debian)
             apt-get update
-            apt-get install -y clamav clamav-daemon clamav-freshclam
+            # clamdscan is a separate package that clamav-daemon only recommends,
+            # so it is skipped when APT::Install-Recommends is "0" (1Panel scans through it).
+            apt-get install -y clamav clamav-daemon clamav-freshclam clamdscan
             ;;
         centos|rhel|fedora|rocky|almalinux|tencentos|opencloudos|ctyunos)
             prepare_rpm
