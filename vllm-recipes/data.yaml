@@ -21,16 +21,16 @@ recipes:
     imageType: nvidia
     model: "Qwen/Qwen4-35B-A3B-FP8"
     description:
-      en: "Recommended for one 128 GB GB10 with vllm/vllm-openai:qwen4. Uses a 256K context and reads N-gram embeddings from a local SSD."
-      es-es: "Recomendado para un GB10 de 128 GB con vllm/vllm-openai:qwen4. Usa un contexto de 256K y lee los embeddings de n-gramas desde un SSD local."
-      ja: "128 GB の GB10 1 台向けの推奨構成です。vllm/vllm-openai:qwen4 で 256K のコンテキストを使用し、N-gram 埋め込みをローカル SSD から読み込みます。"
-      ko: "128 GB GB10 한 대에 권장하는 구성입니다. vllm/vllm-openai:qwen4에서 256K 컨텍스트를 사용하며 로컬 SSD에서 N-gram 임베딩을 읽습니다."
-      ms: "Disyorkan untuk satu GB10 128 GB dengan vllm/vllm-openai:qwen4. Menggunakan konteks 256K dan membaca embedding n-gram daripada SSD setempat."
-      pt-br: "Recomendado para um GB10 de 128 GB com vllm/vllm-openai:qwen4. Usa um contexto de 256K e lê os embeddings de n-gramas de um SSD local."
-      ru: "Рекомендуется для одного GB10 на 128 ГБ с образом vllm/vllm-openai:qwen4. Контекст — 256K токенов, N-граммные эмбеддинги читаются с локального SSD."
-      tr: "vllm/vllm-openai:qwen4 ile tek bir 128 GB GB10 için önerilir. 256K bağlam kullanır ve N-gram gömmelerini yerel SSD’den okur."
-      zh-hant: "建議單台 128 GB GB10 使用 vllm/vllm-openai:qwen4 鏡像，上下文長度為 256K，N-gram 嵌入表從本機 SSD 讀取。"
-      zh: "单台 128 GB GB10 推荐配置。使用 vllm/vllm-openai:qwen4 镜像，上下文长度为 256K，N-gram 嵌入表从本地 SSD 读取。"
+      en: "Run the Qwen4-35B-A3B-FP8 MoE model on a single GB10 (35B backbone parameters, 3B active per token)"
+      es-es: "Ejecuta el modelo MoE Qwen4-35B-A3B-FP8 en un solo GB10 (35 mil millones de parámetros en la red principal, 3 mil millones activos por token)"
+      ja: "単一の GB10 で Qwen4-35B-A3B-FP8 MoE モデルを実行（バックボーンは350億パラメータ、トークンごとに30億がアクティブ）"
+      ko: "단일 GB10에서 Qwen4-35B-A3B-FP8 MoE 모델 실행(백본 파라미터 350억 개, 토큰당 30억 개 활성화)"
+      ms: "Jalankan model MoE Qwen4-35B-A3B-FP8 pada satu GB10 (35 bilion parameter dalam rangkaian utama, 3 bilion aktif bagi setiap token)"
+      pt-br: "Execute o modelo MoE Qwen4-35B-A3B-FP8 em um único GB10 (35 bilhões de parâmetros na rede principal, 3 bilhões ativos por token)"
+      ru: "Запуск MoE-модели Qwen4-35B-A3B-FP8 на одном GB10 (35 млрд параметров в основной сети, 3 млрд активны для каждого токена)"
+      tr: "Qwen4-35B-A3B-FP8 MoE modelini tek bir GB10 üzerinde çalıştırır (ana ağda 35 milyar parametre, token başına 3 milyar etkin parametre)"
+      zh-hant: "在單台 GB10 上執行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主幹參數，每個 token 啟用 3B 參數）"
+      zh: "在单台 GB10 上运行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主干参数，每个 token 激活 3B 参数）"
   - key: run-qwen3.8-flash-next-nvfp4-on-2-rtx-pro-5000-72g
     sort: 20
     name: "Qwen3.8-Flash-Next-NVFP4"
