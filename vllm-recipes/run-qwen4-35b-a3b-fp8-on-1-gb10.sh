@@ -1,4 +1,3 @@
-# https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B?hardware=dgx_spark_gb10
 docker run --gpus all \
   --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 -p 8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface \

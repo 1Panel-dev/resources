@@ -1,6 +1,3 @@
-# https://github.com/flitai-io/gpuworks/blob/08ebe9a95ab268012d7c1a98a2ddf048049b17b0/internal/server/inferencecatalog/seed/catalog/models/qwen/qwen3.8-flash-next/model.yaml
-# ModelScope snapshot on the host:
-# modelscope download --model Eco-Tech/Qwen3.8-Flash-Next-w4a8 --revision d75537fdf781e6a8e85bfb6bf091b987e3b0ab96 --local_dir /opt/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8
 docker run --runtime=ascend \
   -p 8000:8000 \
   --mount type=bind,src=/opt/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8,dst=/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8,readonly \
