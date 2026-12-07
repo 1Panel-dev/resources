@@ -310,8 +310,31 @@ models:
       zh-hant: "官方 FP8 量化版"
       zh: "官方 FP8 量化版"
 
-  - key: qwen-qwen3guard-stream-4b
+  - key: radixark-qwen4-35b-a3b-nvfp4
     sort: 95
+    category: "Qwen"
+    name: "RadixArk/Qwen4-35B-A3B-NVFP4"
+    weightProvider: "RadixArk"
+    sources: ["modelscope", "huggingface"]
+    modelType: "MoE"
+    moeBackboneParameters: "35B"
+    activeParameters: "3B"
+    engramParameters: "20B"
+    approximateWeightSizeGB: 47
+    description:
+      en: "NVFP4 quantization for routed experts and FP8 for n-gram embeddings"
+      es-es: "Cuantización NVFP4 para expertos enrutados y FP8 para embeddings de n-gramas"
+      ja: "ルーティング対象のエキスパートを NVFP4、n-gram 埋め込みを FP8 で量子化"
+      ko: "라우팅된 전문가를 NVFP4로, n-gram 임베딩을 FP8로 양자화"
+      ms: "Pengkuantuman NVFP4 untuk pakar yang dihalakan dan FP8 untuk pembenaman n-gram"
+      pt-br: "Quantização NVFP4 para especialistas roteados e FP8 para embeddings de n-gramas"
+      ru: "Квантование маршрутизируемых экспертов в NVFP4 и эмбеддингов n-грамм в FP8"
+      tr: "Yönlendirilen uzmanlar için NVFP4, n-gram gömmeleri için FP8 nicemleme"
+      zh-hant: "路由專家採用 NVFP4 量化，n-gram 嵌入採用 FP8 量化"
+      zh: "路由专家采用 NVFP4 量化，n-gram 嵌入采用 FP8 量化"
+
+  - key: qwen-qwen3guard-stream-4b
+    sort: 96
     category: "Qwen"
     name: "Qwen/Qwen3Guard-Stream-4B"
     weightProvider: "Qwen"

@@ -31,6 +31,38 @@ recipes:
       tr: "Qwen4-35B-A3B-FP8 MoE modelini tek bir GB10 üzerinde çalıştırır (ana ağda 35 milyar parametre, token başına 3 milyar etkin parametre)"
       zh-hant: "在單台 GB10 上執行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主幹參數，每個 token 啟用 3B 參數）"
       zh: "在单台 GB10 上运行 Qwen4-35B-A3B-FP8 MoE 模型（35B 主干参数，每个 token 激活 3B 参数）"
+  - key: run-qwen4-35b-a3b-nvfp4-on-1-gb10
+    sort: 15
+    name: "Qwen4-35B-A3B-NVFP4 (1 × GB10)"
+    imageType: nvidia
+    model: "RadixArk/Qwen4-35B-A3B-NVFP4"
+    description:
+      en: "Run Qwen4-35B-A3B on a single GB10 with NVFP4 routed expert weights, an FP8 KV cache and up to 16 concurrent sequences"
+      es-es: "Ejecuta Qwen4-35B-A3B en un solo GB10 con pesos de los expertos enrutados en NVFP4, caché KV en FP8 y hasta 16 secuencias simultáneas"
+      ja: "単一の GB10 で Qwen4-35B-A3B を実行。ルーティング対象のエキスパートの重みに NVFP4、KV キャッシュに FP8 を使用し、最大 16 シーケンスを同時処理"
+      ko: "단일 GB10에서 라우팅된 전문가의 NVFP4 가중치와 FP8 KV 캐시로 Qwen4-35B-A3B를 실행하고 최대 16개 시퀀스를 동시에 처리"
+      ms: "Jalankan Qwen4-35B-A3B pada satu GB10 dengan pemberat NVFP4 untuk pakar terhala, cache KV FP8 dan sehingga 16 jujukan serentak"
+      pt-br: "Execute o Qwen4-35B-A3B em um único GB10 com pesos dos especialistas roteados em NVFP4, cache KV em FP8 e até 16 sequências simultâneas"
+      ru: "Запуск Qwen4-35B-A3B на одном GB10 с весами маршрутизируемых экспертов в NVFP4, KV-кешем FP8 и одновременной обработкой до 16 последовательностей"
+      tr: "Qwen4-35B-A3B modelini tek bir GB10 üzerinde yönlendirilen uzmanların NVFP4 ağırlıkları ve FP8 KV önbelleğiyle çalıştırır ve aynı anda en fazla 16 dizi işler"
+      zh-hant: "在單台 GB10 上執行 Qwen4-35B-A3B，路由專家權重採用 NVFP4，KV 快取採用 FP8，最多同時處理 16 個序列"
+      zh: "在单台 GB10 上运行 Qwen4-35B-A3B，路由专家权重采用 NVFP4，KV 缓存采用 FP8，最多同时处理 16 个序列"
+  - key: run-qwen4-35b-a3b-fp8-on-1-rtx-pro-5000-72g
+    sort: 16
+    name: "Qwen4-35B-A3B-FP8 (1 × RTX PRO 5000 72G)"
+    imageType: nvidia
+    model: "Qwen/Qwen4-35B-A3B-FP8"
+    description:
+      en: "Run Qwen4-35B-A3B-FP8 on one RTX PRO 5000 72G GPU with an NVFP4 KV cache and 3-token MTP speculative decoding"
+      es-es: "Ejecuta Qwen4-35B-A3B-FP8 en una RTX PRO 5000 de 72G con caché KV en NVFP4 y decodificación especulativa MTP de 3 tokens"
+      ja: "1 枚の RTX PRO 5000 72G で Qwen4-35B-A3B-FP8 を実行。NVFP4 の KV キャッシュと 3 トークンの MTP 投機的デコーディングを使用"
+      ko: "RTX PRO 5000 72G 한 장에서 NVFP4 KV 캐시와 3토큰 MTP 추측 디코딩으로 Qwen4-35B-A3B-FP8 실행"
+      ms: "Jalankan Qwen4-35B-A3B-FP8 pada satu GPU RTX PRO 5000 72G dengan cache KV NVFP4 dan penyahkodan spekulatif MTP 3 token"
+      pt-br: "Execute o Qwen4-35B-A3B-FP8 em uma RTX PRO 5000 de 72G com cache KV em NVFP4 e decodificação especulativa MTP de 3 tokens"
+      ru: "Запуск Qwen4-35B-A3B-FP8 на одной RTX PRO 5000 72G с KV-кешем NVFP4 и спекулятивным декодированием MTP на 3 токена"
+      tr: "Qwen4-35B-A3B-FP8 modelini tek bir RTX PRO 5000 72G üzerinde NVFP4 KV önbelleği ve 3 tokenlık MTP spekülatif kod çözme ile çalıştırır"
+      zh-hant: "在單張 RTX PRO 5000 72G 上執行 Qwen4-35B-A3B-FP8，使用 NVFP4 KV 快取，啟用 3-token MTP 投機解碼"
+      zh: "在单张 RTX PRO 5000 72G 上运行 Qwen4-35B-A3B-FP8，使用 NVFP4 KV 缓存，启用 3-token MTP 投机解码"
   - key: run-qwen3.8-flash-next-nvfp4-on-2-rtx-pro-5000-72g
     sort: 20
     name: "Qwen3.8-Flash-Next-NVFP4 (2 × RTX PRO 5000 72G)"
