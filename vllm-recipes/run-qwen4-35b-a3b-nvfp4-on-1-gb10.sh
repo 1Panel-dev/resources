@@ -1,7 +1,7 @@
 docker run --gpus all \
   --ipc=host --ulimit memlock=-1 --ulimit stack=67108864 -p 8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
-  vllm/vllm-openai:qwen4-aarch64 RadixArk/Qwen4-35B-A3B-NVFP4 \
+  vllm/vllm-openai:qwen4 RadixArk/Qwen4-35B-A3B-NVFP4 \
   --served-model-name Qwen4-35B-A3B \
   --enable-prompt-tokens-details \
   --gpu-memory-utilization 0.8 \
