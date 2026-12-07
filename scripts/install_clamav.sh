@@ -148,18 +148,29 @@ install_clamav() {
             daemon_package=$(rpm_package clamd clamav-server clamav)
             update_package=$(rpm_package clamav-update clamav-freshclam clamav)
             install_rpm_packages "$PKG" clamav "$daemon_package" "$update_package"
+            if ! command -v clamdscan >/dev/null 2>&1; then
+                install_rpm_packages "$PKG" /usr/bin/clamdscan
+            fi
             ;;
         alpine)
-            apk add --no-cache clamav clamav-libunrar clamav-daemon clamav-freshclam
+            apk add --no-cache clamav clamav-libunrar clamav-daemon freshclam clamav-clamdscan
             ;;
         arch)
-            pacman -Sy --noconfirm clamav
+            pacman -S --needed --noconfirm clamav
             ;;
         *)
             echo -e "${RED}Unsupported system${NC}"
             exit 1
             ;;
     esac
+
+    local scanner
+    for scanner in clamscan clamdscan; do
+        if ! command -v "$scanner" >/dev/null 2>&1; then
+            echo "ClamAV installation failed: $scanner is missing" >&2
+            return 1
+        fi
+    done
 }
 
 configure_clamd() {
@@ -203,8 +214,9 @@ configure_freshclam() {
 
     sed -i -E 's|^#\s?DatabaseDirectory\s+.*|DatabaseDirectory /var/lib/clamav|' "$FRESHCLAM_CONF"
     sed -i '/^Example[[:space:]]*$/d' "$FRESHCLAM_CONF"
-    sed -i '/^DatabaseMirror/d' "$FRESHCLAM_CONF"
-    echo "DatabaseMirror database.clamav.net" >> "$FRESHCLAM_CONF"
+    if ! grep -Eq '^[[:space:]]*(DatabaseMirror|PrivateMirror)[[:space:]]+[^[:space:]#]' "$FRESHCLAM_CONF"; then
+        printf '\nDatabaseMirror database.clamav.net\n' >> "$FRESHCLAM_CONF"
+    fi
     sed -i -E 's|^#\s?Checks\s+.*|Checks 12|' "$FRESHCLAM_CONF"
 }
 
@@ -223,17 +235,42 @@ find_systemd_unit() {
 select_services() {
     [ "$OS" = alpine ] && return 0
     CLAMD_SERVICE=$(find_systemd_unit clamd@scan.service clamav-daemon.service clamd.service)
-    FRESHCLAM_SERVICE=$(find_systemd_unit clamav-freshclam.timer freshclam.timer clamav-freshclam.service freshclam.service)
+    local unit
+    local updaters=(clamav-freshclam.timer freshclam.timer clamav-freshclam.service freshclam.service clamav-freshclam-once.timer)
+    for unit in "${updaters[@]}"; do
+        if systemctl is-active --quiet "$unit"; then
+            FRESHCLAM_SERVICE=$unit
+            return 0
+        fi
+    done
+    for unit in "${updaters[@]}"; do
+        case "$(systemctl is-enabled "$unit" 2>/dev/null)" in
+            enabled|enabled-runtime)
+                FRESHCLAM_SERVICE=$unit
+                return 0
+                ;;
+        esac
+    done
+    FRESHCLAM_SERVICE=$(find_systemd_unit "${updaters[@]}")
 }
 
-download_database() {
+download_database() (
     if [ "$OS" = alpine ]; then
-        rc-service freshclam stop
+        if rc-service freshclam status >/dev/null 2>&1; then
+            trap 'rc-service freshclam start || exit 1' EXIT
+            rc-service freshclam stop
+        fi
     else
-        systemctl stop "$FRESHCLAM_SERVICE"
-        # A timer may already have launched its corresponding updater service.
+        if systemctl is-active --quiet "$FRESHCLAM_SERVICE"; then
+            trap 'systemctl start "$FRESHCLAM_SERVICE" || exit 1' EXIT
+        fi
+        local timer_unit
         if [[ "$FRESHCLAM_SERVICE" == *.timer ]]; then
-            systemctl stop "${FRESHCLAM_SERVICE%.timer}.service"
+            timer_unit=$(systemctl show -p Unit "$FRESHCLAM_SERVICE")
+        fi
+        systemctl stop "$FRESHCLAM_SERVICE"
+        if [[ "$FRESHCLAM_SERVICE" == *.timer ]]; then
+            systemctl stop "${timer_unit#Unit=}"
         fi
     fi
     echo -e "${GREEN}The virus database starts to download...${NC}"
@@ -260,7 +297,7 @@ download_database() {
     
     echo -e "${RED}Error: Unable to download virus database after $MAX_RETRIES attempt${NC}" >&2
     exit 1
-}
+)
 
 start_services() {
     echo -e "${GREEN}Start ClamAV...${NC}"
@@ -289,12 +326,21 @@ start_services() {
             ;;
     esac
     
-   if ! command -v clamscan &> /dev/null; then
-        echo -e "${RED}Install ClamAV failed${NC}"
-        exit 1
-    fi
-    
-    echo -e "${GREEN}ClamAV is installed and started${NC}"
+    local attempt status
+    for ((attempt=1; attempt<=30; attempt++)); do
+        if clamdscan --config-file="$CLAMD_CONF" --no-summary - <<< 'ClamAV installation check'; then
+            echo -e "${GREEN}ClamAV is installed and started${NC}"
+            return 0
+        else
+            status=$?
+        fi
+        # Exit code 2 can occur while clamd is still loading the database.
+        if [ "$status" -ne 2 ] || [ "$attempt" -eq 30 ]; then
+            echo "ClamAV scan check failed using $CLAMD_CONF (exit $status)" >&2
+            return "$status"
+        fi
+        sleep 2
+    done
 }
 
 main() {
