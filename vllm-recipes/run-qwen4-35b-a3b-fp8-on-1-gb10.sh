@@ -4,13 +4,14 @@ docker run --gpus all \
   vllm/vllm-openai:qwen4 Qwen/Qwen4-35B-A3B-FP8 \
   --served-model-name Qwen4-35B-A3B \
   --enable-prompt-tokens-details \
+  --gpu-memory-utilization 0.8 \
+  --max-num-seqs 16 \
   --trust-remote-code \
   --enable-prefix-caching \
   --tensor-parallel-size 1 \
-  --enable-expert-parallel \
   --max-model-len auto \
   --disable-flashinfer-autotune \
-  --kv-cache-dtype nvfp4 \
+  --kv-cache-dtype fp8 \
   --attention-config.indexer_kv_dtype fp8 \
   --enable-auto-tool-choice \
   --tool-call-parser qwen4 \
