@@ -255,3 +255,47 @@ recipes:
       tr: "DeepSeek-V4.1-Flash-1017-W4A8 modelini her biri 64 GiB belleğe sahip 8 Ascend 910B NPU üzerinde 512K token bağlam penceresiyle çalıştır ve Engram verilerini CPU belleğine aktar"
       zh-hant: "在八張昇騰 910B（每張 64 GiB）上執行 DeepSeek-V4.1-Flash-1017-W4A8，支援 512K token 的上下文長度，並將 Engram 卸載至 CPU"
       zh: "在八张昇腾 910B（每张 64 GiB）上运行 DeepSeek-V4.1-Flash-1017-W4A8，支持 512K token 的上下文长度，并将 Engram 卸载至 CPU"
+  - key: run-deepseek-v4.1-flash-1017-1m-on-4-gb10
+    sort: 140
+    deployProfile: flash-v4.1
+    name: "DeepSeek-V4.1-Flash-1017 (4×GB10, 1M DSpark)"
+    imageType: nvidia
+    model: "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+    description:
+      en: "Run DeepSeek-V4.1-Flash-1017 on four GB10 nodes with TP4 and a 1M-token context window."
+      zh: "在四台 GB10 上使用 TP4 部署 DeepSeek-V4.1-Flash-1017，支持 1M 上下文。"
+      es-es: "Ejecuta DeepSeek-V4.1-Flash-1017 en cuatro nodos GB10 con TP4 y un contexto de 1M de tokens."
+      ja: "GB10 4 台で TP4 を使用して DeepSeek-V4.1-Flash-1017 を実行。コンテキスト長は 1M トークン。"
+      ko: "GB10 노드 4대에서 TP4로 DeepSeek-V4.1-Flash-1017을 실행하며 1M 토큰 컨텍스트를 지원합니다."
+      ms: "Jalankan DeepSeek-V4.1-Flash-1017 pada empat nod GB10 dengan TP4 dan konteks 1M token."
+      pt-br: "Execute DeepSeek-V4.1-Flash-1017 em quatro nós GB10 com TP4 e uma janela de contexto de 1M de tokens."
+      ru: "Запуск DeepSeek-V4.1-Flash-1017 на четырёх узлах GB10 с TP4 и контекстом в 1 млн токенов."
+      tr: "DeepSeek-V4.1-Flash-1017 modelini dört GB10 düğümünde TP4 ve 1 milyon token bağlam penceresiyle çalıştırın."
+      zh-hant: "在四台 GB10 上使用 TP4 部署 DeepSeek-V4.1-Flash-1017，支援 1M 上下文。"
+  - key: run-qwen3.8-flash-next-nvfp4-on-2-gb10
+    sort: 150
+    name: "Qwen3.8-Flash-Next-NVFP4 (2×GB10, vLLM 0.34.0)"
+    imageType: nvidia
+    deployProfile: qwen3.8-flash-next-nvfp4
+    model: "nvidia/Qwen3.8-Flash-Next-NVFP4"
+    description:
+      en: "Run Qwen3.8-Flash-Next-NVFP4 on two GB10 nodes with tensor parallelism."
+      zh: "在两台 GB10 上使用 TP2 部署 Qwen3.8-Flash-Next-NVFP4。"
+  - key: run-deepseek-v4-flash-0731-on-2-gb10
+    sort: 160
+    name: "DeepSeek-V4-Flash-0731 (2×GB10)"
+    imageType: nvidia
+    deployProfile: flash-0731
+    model: "deepseek-ai/DeepSeek-V4-Flash-0731"
+    description:
+      en: "Run DeepSeek-V4-Flash-0731 on two GB10 nodes with tensor parallelism."
+      zh: "在两台 GB10 上使用 TP2 部署 DeepSeek-V4-Flash-0731。"
+  - key: run-deepseek-v4-flash-vision-exp-on-2-gb10
+    sort: 170
+    name: "DeepSeek-V4-Flash-Vision-Exp (2×GB10)"
+    imageType: nvidia
+    deployProfile: vision-exp
+    model: "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp"
+    description:
+      en: "Run DeepSeek-V4-Flash-Vision-Exp on two GB10 nodes with tensor parallelism."
+      zh: "在两台 GB10 上使用 TP2 部署 DeepSeek-V4-Flash-Vision-Exp。"

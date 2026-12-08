@@ -1,0 +1,27 @@
+docker run --gpus all --network host --ipc host \
+  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
+  vllm/vllm-openai:v0.34.0 nvidia/Qwen3.8-Flash-Next-NVFP4 \
+  --served-model-name Qwen3.8-Flash-Next \
+  --tensor-parallel-size 2 \
+  --distributed-executor-backend mp \
+  --nnodes 2 \
+  --gpu-memory-utilization 0.80 \
+  --kv-cache-memory-bytes 12884901888 \
+  --max-num-seqs 16 \
+  --max-num-batched-tokens 2048 \
+  --max-model-len 262144 \
+  --kv-cache-dtype auto \
+  --mamba-ssm-cache-dtype bfloat16 \
+  --load-format safetensors \
+  --safetensors-load-strategy lazy \
+  --enable-chunked-prefill \
+  --enable-prompt-tokens-details \
+  --enable-expert-parallel \
+  --all2all-backend allgather_reducescatter \
+  --mm-encoder-tp-mode data \
+  --reasoning-parser qwen3 \
+  --enable-auto-tool-choice \
+  --tool-call-parser qwen3_coder \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}' \
+  --compilation-config '{"mode":0,"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+  --engram-config '{"cpu_offload":false}'
