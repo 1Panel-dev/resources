@@ -1,0 +1,42 @@
+docker run --gpus all --network host --ipc host \
+  -e DSPARK_MAX_INFLIGHT_PREFILLS=2 \
+  -e DSPARK_ISSUE43_SCHED_DIAG=0 \
+  -e VLLM_PREFIX_CACHE_RETENTION_INTERVAL=4096 \
+  -e VLLM_USE_FLASHINFER_SAMPLER=1 \
+  -e VLLM_USE_BREAKABLE_CUDAGRAPH=0 \
+  -e VLLM_USE_B12X_MOE=1 \
+  -e VLLM_B12X_W4A16_FORCE_BLOCKS_PER_SM=0 \
+  -e VLLM_B12X_W4A16_FORCE_BLOCKS_MAX_M=16 \
+  -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
+  -e VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=256 \
+  -e VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0 \
+  -e VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=1800 \
+  1panel/vllm:0.25-optimized-for-2-gb10-ds-v4-flash deepseek-ai/DeepSeek-V4-Flash-0731 \
+  --served-model-name DeepSeek-V4-Flash \
+  --trust-remote-code \
+  --tensor-parallel-size 2 \
+  --pipeline-parallel-size 1 \
+  --kv-cache-dtype nvfp4_ds_mla \
+  --block-size 256 \
+  --max-model-len 1048576 \
+  --max-num-seqs 6 \
+  --max-num-batched-tokens 8192 \
+  --long-prefill-token-threshold 1024 \
+  --max-cudagraph-capture-size 36 \
+  --gpu-memory-utilization 0.80 \
+  --enable-prefix-caching \
+  --enable-prompt-tokens-details \
+  --async-scheduling \
+  --enable-chunked-prefill \
+  --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"probabilistic"}' \
+  --tokenizer-mode deepseek_v4 \
+  --distributed-executor-backend mp \
+  --moe-backend flashinfer_b12x \
+  --tool-call-parser deepseek_v4 \
+  --enable-auto-tool-choice \
+  --reasoning-parser deepseek_v4 \
+  --reasoning-config '{"reasoning_parser":"deepseek_v4","reasoning_start_str":"<think>","reasoning_end_str":"</think>"}' \
+  --default-chat-template-kwargs '{"thinking":true,"reasoning_effort":"low"}' \
+  --generation-config vllm \
+  --enable-flashinfer-autotune \
+  --nnodes 2
