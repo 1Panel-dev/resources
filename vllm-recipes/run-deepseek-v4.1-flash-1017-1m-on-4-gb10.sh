@@ -119,6 +119,6 @@ docker run --gpus all --network host --ipc host \
   --nnodes 4 \
   --no-scheduler-reserve-full-isl \
   --no-enable-flashinfer-autotune \
-  --limit-mm-per-prompt '{"image":64}' \
+  --limit-mm-per-prompt '{"image":128}' \
   --mm-processor-cache-gb 0 \
   --default-chat-template-kwargs '{"thinking":false}'
