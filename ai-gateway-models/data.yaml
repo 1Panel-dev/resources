@@ -8,23 +8,61 @@ providers:
     chinaTokenPlan:
       text:
         - tc-code-latest
+        - auto
+        - hy4
+        - hy4-flash
+        - hy3
         - glm-5.4
         - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k3
+        - kimi-k2.7-code
         - deepseek-v4.1-flash-1017
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
         - deepseek-v4-pro-0813
+        - minimax-m3.1-flash
+        - minimax-m3
+        - mimo-v2.6-pro
+        - mimo-v2.6-flash
     globalTokenPlan:
       text:
         - tc-code-latest
+        - auto
+        - hy4
+        - hy4-flash
+        - hy3
         - glm-5.4
         - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k3
+        - kimi-k2.7-code
         - deepseek-v4.1-flash-1017
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
         - deepseek-v4-pro-0813
+        - minimax-m3.1-flash
+        - minimax-m3
+        - mimo-v2.6-pro
+        - mimo-v2.6-flash
   bailian:
     tokenPlan:
       text:
+        - qwen4-max
         - qwen3.8-max
+        - qwen3.8-flash
         - qwen3.7-max
         - qwen3.7-plus
+        - qwen3.6-flash
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - glm-5.4
+        - kimi-k3.1-pro
+        - kimi-k2.7-code
+        - MiniMax-M4
+        - MiniMax-M3.1-Flash
       transcription:
         - qwen-audio-3.0-asr-flash
       speech:
@@ -39,16 +77,30 @@ providers:
       text:
         - qianfan-code-latest
         - deepseek-v4.1-flash
+        - deepseek-v4.1-flash-1017
         - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - deepseek-v4-flash
+        - glm-5.4
         - glm-5.3
         - glm-5.3-flash
+        - glm-5.2
+        - ernie-5.5-flash-preview
+        - ernie-light-dt-1.0
     tokenPlan:
       text:
         - deepseek-v4.1-flash
+        - deepseek-v4.1-flash-1017
         - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - deepseek-v4-flash
+        - glm-5.4
         - glm-5.3
         - glm-5.3-flash
+        - glm-5.2
         - ernie-5.5-flash-preview
+        - ernie-light-dt-1.0
+        - kimi-k2.6
   siliconflow:
     default:
       decision:
@@ -59,24 +111,42 @@ providers:
       text:
         - ark-code-latest
         - doubao-seed-2.1-pro
+        - doubao-seed-2.1-lite
+        - doubao-seed-2.0-code
         - deepseek-v4.1-flash-1214
+        - deepseek-v4.1-flash
         - deepseek-v4-pro
+        - deepseek-v4-flash
+        - glm-5.4
         - glm-5.3
+        - glm-5.3-flash
         - kimi-k3.1-pro
+        - kimi-k2.7
+        - minimax-m4
       embedding:
         - doubao-embedding-vision
     agentPlan:
       text:
         - doubao-seed-2.1-pro
+        - doubao-seed-2.1-lite
         - doubao-seed-evolving
         - deepseek-v4.1-flash-1214
+        - deepseek-v4.1-flash
         - deepseek-v4-pro
+        - deepseek-v4-flash
+        - glm-5.4
         - glm-5.3
+        - glm-5.3-flash
         - kimi-k3.1-pro
+        - kimi-k2.7
+        - minimax-m4
+        - minimax-m3
+        - doubao-seed-2.0-code
       image:
         - doubao-seedream-5.5
         - doubao-seedream-5-0-pro
         - doubao-seedream-5.0-flash
+        - doubao-seedream-5.0-lite
       embedding:
         - doubao-embedding-vision
     payAsYouGo:
