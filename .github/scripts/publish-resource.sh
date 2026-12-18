@@ -5,7 +5,7 @@ resource=${1:?Usage: publish-resource.sh RESOURCE OSS_DIRECTORY}
 oss_directory=${2:?Usage: publish-resource.sh RESOURCE OSS_DIRECTORY}
 
 case "$resource" in
-  scripts|vllm-recipes|featured-models) ;;
+  scripts|vllm-recipes|featured-models|ai-gateway-models) ;;
   *) printf 'Unsupported resource: %s\n' "$resource" >&2; exit 1 ;;
 esac
 

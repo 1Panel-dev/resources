@@ -2,7 +2,7 @@
 
 [1Panel](https://github.com/1Panel-dev/1Panel) is a modern, open-source Linux server management panel.
 
-This project provides the resources used by 1Panel, including installation scripts, vLLM recipes and a curated model list.
+This project provides the resources used by 1Panel, including installation scripts, vLLM recipes, a curated model list and AI-Gateway preset models.
 
 ## Repository Structure
 
@@ -10,7 +10,8 @@ This project provides the resources used by 1Panel, including installation scrip
 resources/
 ├── scripts/            # installation scripts
 ├── vllm-recipes/       # vLLM Docker launch recipes
-└── featured-models/    # curated model list
+├── featured-models/    # curated model list
+└── ai-gateway-models/  # AI-Gateway preset default models
 ```
 
 ## Issue Reporting
