@@ -16,7 +16,7 @@ docker run --gpus all --network host --ipc host \
   -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
   -e FLASHINFER_WORKSPACE_BASE=/cache/fi \
   -e XDG_CACHE_HOME=/cache \
-  swr.cn-south-1.myhuaweicloud.com/vllm/vllm/vllm-openai:glm53-aarch nv-community/GLM-5.3-Flash-NVFP4 \
+  1panel/vllm:0.35.0-optimized-for-4-gb10-glm-5.3-flash-nvfp4 nv-community/GLM-5.3-Flash-NVFP4 \
   --served-model-name GLM-5.3-Flash \
   --tensor-parallel-size 4 \
   --nnodes 4 \
