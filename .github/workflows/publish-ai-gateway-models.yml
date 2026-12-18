@@ -1,0 +1,38 @@
+name: Publish AI-Gateway models to OSS
+run-name: 发布 AI-Gateway 预设模型到 ${{ inputs.oss_directory }}
+
+"on":
+  workflow_dispatch:
+    inputs:
+      oss_directory:
+        description: OSS destination directory (must end with /)
+        required: true
+        type: string
+        default: oss://resource-fit2cloud-com/1panel/resource/v2/ai-gateway-models/
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-ai-gateway-models-oss
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Publish AI-Gateway models
+        uses: ./.github/actions/publish-resource
+        with:
+          resource: ai-gateway-models
+          oss-directory: ${{ inputs.oss_directory }}
+        env:
+          OSS_ACCESS_KEY_ID: ${{ secrets.OSS_ACCESS_KEY_ID }}
+          OSS_ACCESS_KEY_SECRET: ${{ secrets.OSS_ACCESS_KEY_SECRET }}
+          OSS_ENDPOINT: ${{ secrets.OSS_ENDPOINT }}

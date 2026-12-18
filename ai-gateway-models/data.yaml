@@ -1,0 +1,211 @@
+schemaVersion: 1
+providers:
+  ollama:
+    default:
+      decision:
+        - nimble
+  tokenhub:
+    chinaTokenPlan:
+      text:
+        - tc-code-latest
+        - auto
+        - hy4
+        - hy4-flash
+        - hy3
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k3
+        - kimi-k2.7-code
+        - deepseek-v4.1-flash-1017
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - minimax-m3.1-flash
+        - minimax-m3
+        - mimo-v2.6-pro
+        - mimo-v2.6-flash
+    globalTokenPlan:
+      text:
+        - tc-code-latest
+        - auto
+        - hy4
+        - hy4-flash
+        - hy3
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k3
+        - kimi-k2.7-code
+        - deepseek-v4.1-flash-1017
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - minimax-m3.1-flash
+        - minimax-m3
+        - mimo-v2.6-pro
+        - mimo-v2.6-flash
+  bailian:
+    tokenPlan:
+      text:
+        - qwen4-max
+        - qwen3.8-max
+        - qwen3.8-flash
+        - qwen3.7-max
+        - qwen3.7-plus
+        - qwen3.6-flash
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - glm-5.4
+        - kimi-k3.1-pro
+        - kimi-k2.7-code
+        - MiniMax-M4
+        - MiniMax-M3.1-Flash
+      transcription:
+        - qwen-audio-3.0-asr-flash
+      speech:
+        - qwen-audio-3.0-tts-plus
+      decision:
+        - decision-model-preview
+    payAsYouGo:
+      decision:
+        - decision-model-preview
+  qianfan:
+    codingPlan:
+      text:
+        - qianfan-code-latest
+        - deepseek-v4.1-flash
+        - deepseek-v4.1-flash-1017
+        - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - deepseek-v4-flash
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - glm-5.2
+        - ernie-5.5-flash-preview
+        - ernie-light-dt-1.0
+    tokenPlan:
+      text:
+        - deepseek-v4.1-flash
+        - deepseek-v4.1-flash-1017
+        - deepseek-v4-pro
+        - deepseek-v4-pro-0813
+        - deepseek-v4-flash
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - glm-5.2
+        - ernie-5.5-flash-preview
+        - ernie-light-dt-1.0
+        - kimi-k2.6
+  siliconflow:
+    default:
+      decision:
+        - Kev-4b
+        - SemIf
+  ark:
+    codingPlan:
+      text:
+        - ark-code-latest
+        - doubao-seed-2.1-pro
+        - doubao-seed-2.1-lite
+        - doubao-seed-2.0-code
+        - deepseek-v4.1-flash-1214
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - deepseek-v4-flash
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k2.7
+        - minimax-m4
+      embedding:
+        - doubao-embedding-vision
+    agentPlan:
+      text:
+        - doubao-seed-2.1-pro
+        - doubao-seed-2.1-lite
+        - doubao-seed-evolving
+        - deepseek-v4.1-flash-1214
+        - deepseek-v4.1-flash
+        - deepseek-v4-pro
+        - deepseek-v4-flash
+        - glm-5.4
+        - glm-5.3
+        - glm-5.3-flash
+        - kimi-k3.1-pro
+        - kimi-k2.7
+        - minimax-m4
+        - minimax-m3
+        - doubao-seed-2.0-code
+      image:
+        - doubao-seedream-5.5
+        - doubao-seedream-5-0-pro
+        - doubao-seedream-5.0-flash
+        - doubao-seedream-5.0-lite
+      embedding:
+        - doubao-embedding-vision
+    payAsYouGo:
+      decision:
+        - doubao-seed-2-1-lite-260915
+    speech:
+      transcription:
+        - volc.seedasr.sauc.duration
+      speech:
+        - seed-tts-2.0
+  zai:
+    chinaApi:
+      image:
+        - glm-image
+      rerank:
+        - rerank
+      realtime:
+        - glm-realtime
+    globalApi:
+      image:
+        - glm-image
+      realtime:
+        - glm-realtime
+  minimax:
+    payAsYouGo:
+      image:
+        - image-01
+        - image-01-live
+      speech:
+        - speech-2.8-hd
+        - speech-2.8-turbo
+  opencode:
+    go:
+      decision:
+        - jev-1.14
+        - gpt-6-luna-decision
+        - gemini-decision-1
+    zen:
+      decision:
+        - jev-1.14
+        - jev-1.13
+        - gpt-6-luna-decision
+        - gemini-decision-1
+  openai:
+    default:
+      decision:
+        - gpt-6-luna
+  openrouter:
+    default:
+      decision:
+        - typesafe/jev-1.14
+        - ~typesafe/jev-latest
+  gemini:
+    default:
+      decision:
+        - gemini-decision-1
+  typesafe:
+    default:
+      decision:
+        - jev-latest
+        - jev-1.16.0
+        - jev-1.14.0
