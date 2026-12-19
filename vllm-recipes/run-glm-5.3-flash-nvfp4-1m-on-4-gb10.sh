@@ -1,0 +1,45 @@
+docker run --gpus all --network host --ipc host \
+  -e HF_HUB_OFFLINE=1 \
+  -e TRANSFORMERS_OFFLINE=1 \
+  -e VLLM_WORKER_MULTIPROC_METHOD=spawn \
+  -e VLLM_ENGINE_READY_TIMEOUT_S=2400 \
+  -e NCCL_NET=IB \
+  -e NCCL_IB_DISABLE=0 \
+  -e NCCL_NET_PLUGIN=none \
+  -e NCCL_IB_ROCE_VERSION_NUM=2 \
+  -e NCCL_IB_MERGE_NICS=0 \
+  -e NCCL_CROSS_NIC=0 \
+  -e NCCL_NVLS_ENABLE=0 \
+  -e NCCL_CUMEM_ENABLE=0 \
+  -e NCCL_DEBUG=WARN \
+  -e NCCL_MAX_NCHANNELS=8 \
+  -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+  -e FLASHINFER_WORKSPACE_BASE=/cache/fi \
+  -e XDG_CACHE_HOME=/cache \
+  1panel/vllm:0.35.0-optimized-for-4-gb10-glm-5.3-flash-nvfp4 nv-community/GLM-5.3-Flash-NVFP4 \
+  --served-model-name GLM-5.3-Flash \
+  --tensor-parallel-size 4 \
+  --nnodes 4 \
+  --distributed-executor-backend mp \
+  --disable-custom-all-reduce \
+  --max-model-len 1048576 \
+  --max-num-seqs 16 \
+  --max-num-batched-tokens 17920 \
+  --kv-cache-dtype fp8_e4m3 \
+  --kv-cache-memory-bytes 12884901888 \
+  --gpu-memory-utilization 0.82 \
+  --dtype bfloat16 \
+  --language-model-only \
+  --no-enable-flashinfer-autotune \
+  --enable-prefix-caching \
+  --enable-chunked-prefill \
+  --reasoning-parser glm45 \
+  --tool-call-parser glm47 \
+  --enable-auto-tool-choice \
+  --chat-template /run/glm-chat-template.jinja \
+  --default-chat-template-kwargs '{"enable_thinking":false}' \
+  --moe-backend auto \
+  --load-format safetensors \
+  --prefix-cache-retention-interval 1792 \
+  --enforce-eager \
+  --speculative-config '{"method":"mtp","num_speculative_tokens":3}'
