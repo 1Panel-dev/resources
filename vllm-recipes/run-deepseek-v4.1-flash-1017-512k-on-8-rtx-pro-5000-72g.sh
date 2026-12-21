@@ -2,7 +2,7 @@ docker run --gpus all \
   --ipc=host -p 8000:8000 \
   -v ~/.cache/huggingface:/root/.cache/huggingface \
   -e VLLM_USE_RUST_FRONTEND=1 \
-  vllm/vllm-openai:v0.33.0 deepseek-ai/DeepSeek-V4.1-Flash-1017 \
+  vllm/vllm-openai:v0.35.0 deepseek-ai/DeepSeek-V4.1-Flash-1017 \
   --tensor-parallel-size 8 \
   --enable-expert-parallel \
   --gpu-memory-utilization 0.95 \
