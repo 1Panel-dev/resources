@@ -289,6 +289,23 @@ recipes:
       ru: "Запуск DeepSeek-V4.1-Flash-1214 на четырёх узлах GB10 с TP4 и контекстом в 1 млн токенов."
       tr: "DeepSeek-V4.1-Flash-1214 modelini dört GB10 düğümünde TP4 ve 1 milyon token bağlam penceresiyle çalıştırın."
       zh-hant: "在四台 GB10 上使用 TP4 部署 DeepSeek-V4.1-Flash-1214，支援 1M 上下文。"
+  - key: run-deepseek-v4.1-flash-1214-1m-32seqs-on-4-gb10
+    sort: 143
+    deployProfile: flash-v4.1
+    name: "DeepSeek-V4.1-Flash-1214 (4×GB10, 1M DSpark, 32 seqs)"
+    imageType: nvidia
+    model: "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    description:
+      en: "Run DeepSeek-V4.1-Flash-1214 on four GB10 nodes with TP4 and a 1M-token context window, serving up to 32 concurrent requests."
+      zh: "在四台 GB10 上使用 TP4 部署 DeepSeek-V4.1-Flash-1214，支持 1M 上下文，最多同时处理 32 个请求。"
+      es-es: "Ejecuta DeepSeek-V4.1-Flash-1214 en cuatro nodos GB10 con TP4 y un contexto de 1M de tokens, con hasta 32 solicitudes simultáneas."
+      ja: "GB10 4 台で TP4 を使用して DeepSeek-V4.1-Flash-1214 を実行。コンテキスト長は 1M トークン、同時リクエストは最大 32。"
+      ko: "GB10 노드 4대에서 TP4로 DeepSeek-V4.1-Flash-1214를 실행하며 1M 토큰 컨텍스트와 최대 32개의 동시 요청을 지원합니다."
+      ms: "Jalankan DeepSeek-V4.1-Flash-1214 pada empat nod GB10 dengan TP4 dan konteks 1M token, sehingga 32 permintaan serentak."
+      pt-br: "Execute DeepSeek-V4.1-Flash-1214 em quatro nós GB10 com TP4 e uma janela de contexto de 1M de tokens, com até 32 solicitações simultâneas."
+      ru: "Запуск DeepSeek-V4.1-Flash-1214 на четырёх узлах GB10 с TP4 и контекстом в 1 млн токенов, до 32 одновременных запросов."
+      tr: "DeepSeek-V4.1-Flash-1214 modelini dört GB10 düğümünde TP4 ve 1 milyon token bağlam penceresiyle, en fazla 32 eşzamanlı istekle çalıştırın."
+      zh-hant: "在四台 GB10 上使用 TP4 部署 DeepSeek-V4.1-Flash-1214，支援 1M 上下文，最多同時處理 32 個請求。"
   - key: run-glm-5.3-flash-nvfp4-1m-on-4-gb10
     sort: 142
     deployProfile: glm-5.3-flash-nvfp4
