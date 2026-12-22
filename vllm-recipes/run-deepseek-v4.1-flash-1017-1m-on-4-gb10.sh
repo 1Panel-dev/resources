@@ -84,7 +84,7 @@ docker run --gpus all --network host --ipc host \
   -e VLLM_USE_V2_MODEL_RUNNER=1 \
   -e XDG_CACHE_HOME=/cache/kkref/jit \
   -e VLLM_LATE_ADMISSION_LAYER=20 \
-  1panel/vllm:20261209-optimized-for-4-gb10-ds-v4.1-flash deepseek-ai/DeepSeek-V4.1-Flash-1017 \
+  1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash deepseek-ai/DeepSeek-V4.1-Flash-1017 \
   --tokenizer-mode deepseek_v41 \
   --dtype bfloat16 \
   --tensor-parallel-size 4 \
