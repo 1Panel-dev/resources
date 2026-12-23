@@ -137,16 +137,26 @@ install_fail2ban() {
 configure_fail2ban() {
     echo -e "${GREEN}Configure Fail2ban...${NC}"
     
-    FAIL2BAN_CONF="/etc/fail2ban/jail.local"
-    LOG_FILE=""
-    BAN_ACTION=""
+    local FAIL2BAN_CONF="/etc/fail2ban/jail.local"
+    if [ -e "$FAIL2BAN_CONF" ] || [ -L "$FAIL2BAN_CONF" ]; then
+        echo "Keeping existing $FAIL2BAN_CONF"
+        return 0
+    fi
+    local LOG_FILE BAN_ACTION nft_tables
+    local nft_action="/etc/fail2ban/action.d/nftables.conf"
 
     if systemctl is-active --quiet firewalld 2>/dev/null; then
         BAN_ACTION="firewallcmd-ipset"
-    elif systemctl is-active --quiet ufw 2>/dev/null || service ufw status 2>/dev/null | grep -q "active"; then
+    elif systemctl is-active --quiet ufw 2>/dev/null || LC_ALL=C ufw status 2>/dev/null | grep -q '^Status: active'; then
         BAN_ACTION="ufw"
-    else
+    elif [ -f "$nft_action" ] && [ -s "$nft_action" ] && nft_tables=$(nft list tables 2>/dev/null) &&
+        { ! command -v iptables >/dev/null 2>&1 || grep -Eq '^table ((ip|ip6) nft_1panel_filter|inet onepanel)$' <<< "$nft_tables"; }; then
+        BAN_ACTION="nftables[type=allports]"
+    elif command -v iptables >/dev/null 2>&1; then
         BAN_ACTION="iptables-allports"
+    else
+        echo "No usable firewall found for Fail2ban." >&2
+        return 1
     fi
 
     if [ -f /var/log/secure ]; then
