@@ -15,6 +15,7 @@ providers:
         - glm-5.4
         - glm-5.3
         - glm-5.3-flash
+        - kimi-k3.2-flash
         - kimi-k3.1-pro
         - kimi-k3
         - kimi-k2.7-code
@@ -36,6 +37,7 @@ providers:
         - glm-5.4
         - glm-5.3
         - glm-5.3-flash
+        - kimi-k3.2-flash
         - kimi-k3.1-pro
         - kimi-k3
         - kimi-k2.7-code
